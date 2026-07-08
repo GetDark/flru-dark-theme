@@ -1,0 +1,39 @@
+/*
+ * FL.ru Dark Theme
+ *
+ * Схема "умной инверсии": invert(N) вместо invert(1) даёт мягкий тёмный фон
+ * (#fff -> ~#141414 при N=0.92, а не чисто чёрный) и светлый, но не белоснежный
+ * текст (#000 -> ~#ebebeb), контраст основного текста ~13:1 (WCAG AAA).
+ * hue-rotate(180deg) возвращает оттенки на место: зелёные кнопки остаются
+ * зелёными, синие ссылки синими, меняется только светлота.
+ *
+ * --fl-dark-invert (0.85..1) и --fl-dark-media (яркость картинок) задаёт
+ * content.js из настроек попапа.
+ *
+ * Фильтр стоит на html, а не на body: фильтр на body ломает position:fixed.
+ */
+
+html[data-fl-dark="on"] {
+  filter: invert(var(--fl-dark-invert, 0.92)) hue-rotate(180deg);
+  background-color: #fff;
+  min-height: 100%;
+}
+
+/* Фото, аватары, видео и встраиваемый контент возвращаем к исходным цветам.
+   SVG не трогаем: иконки интерфейса должны остаться перекрашенными под тёмный фон. */
+html[data-fl-dark="on"] img,
+html[data-fl-dark="on"] picture,
+html[data-fl-dark="on"] video,
+html[data-fl-dark="on"] iframe,
+html[data-fl-dark="on"] canvas,
+html[data-fl-dark="on"] embed,
+html[data-fl-dark="on"] object,
+html[data-fl-dark="on"] [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg) brightness(var(--fl-dark-media, 1));
+}
+
+/* Вложенные фото внутри контейнеров с background-image: не инвертировать дважды */
+html[data-fl-dark="on"] [style*="background-image"] img,
+html[data-fl-dark="on"] [style*="background-image"] video {
+  filter: none;
+}

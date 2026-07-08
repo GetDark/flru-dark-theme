@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>FL.ru Dark Theme</title>
+<style>
+  :root {
+    --bg: #15171b;
+    --surface: #1e2126;
+    --border: #2c3037;
+    --text: #e8eaed;
+    --text-muted: #9aa0a6;
+    --accent: #76b83b;
+    --accent-strong: #86cc48;
+    --on-accent: #10150a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 300px;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 13px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 16px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  header svg { flex: none; }
+  header h1 { font-size: 14px; font-weight: 600; }
+
+  .modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 12px;
+  }
+  .modes label { position: relative; }
+  .modes input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .modes span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    border-radius: 7px;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .modes input:checked + span {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .modes input:hover:not(:checked) + span { color: var(--text); }
+  .modes input:focus-visible + span {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 1px;
+  }
+
+  .schedule {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .schedule[hidden] { display: none; }
+  .schedule input[type="time"] {
+    flex: 1;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font: inherit;
+    color-scheme: dark;
+  }
+  .schedule input[type="time"]:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 1px;
+  }
+
+  .control { margin-bottom: 12px; }
+  .control .label-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .control output { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  input[type="range"] {
+    width: 100%;
+    height: 24px;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    transition: background-color 150ms ease-out;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { background: var(--accent-strong); }
+  input[type="range"]:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    margin-bottom: 14px;
+  }
+  .check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check input:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 1px;
+  }
+
+  footer {
+    color: var(--text-muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"
+            fill="#ffd666" stroke="#ffd666" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>
+    <h1>FL.ru Dark Theme</h1>
+  </header>
+
+  <fieldset class="modes" role="radiogroup" aria-label="Режим темы" style="border:0">
+    <label>
+      <input type="radio" name="mode" value="on">
+      <span>Вкл</span>
+    </label>
+    <label>
+      <input type="radio" name="mode" value="auto">
+      <span>Авто</span>
+    </label>
+    <label>
+      <input type="radio" name="mode" value="off">
+      <span>Выкл</span>
+    </label>
+  </fieldset>
+
+  <div class="schedule" id="schedule" hidden>
+    <span>с</span>
+    <input type="time" id="from" aria-label="Начало тёмного окна">
+    <span>до</span>
+    <input type="time" id="to" aria-label="Конец тёмного окна">
+  </div>
+
+  <div class="control">
+    <div class="label-row">
+      <label for="intensity">Интенсивность</label>
+      <output id="intensityValue" for="intensity">92%</output>
+    </div>
+    <input type="range" id="intensity" min="85" max="100" step="1" value="92">
+  </div>
+
+  <label class="check">
+    <input type="checkbox" id="dimImages">
+    <span>Приглушать изображения</span>
+  </label>
+
+  <footer>Действует на всех страницах fl.ru, изменения применяются сразу.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
